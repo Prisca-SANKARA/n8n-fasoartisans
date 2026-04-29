@@ -1,0 +1,166 @@
+{
+  "name": "FasoArtisans-Onboarding automatique",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fasoartisans-inscription",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3e3c171b-fa1e-4b2d-863e-282f9325585c",
+      "name": "Webhook",
+      "webhookId": "4e8513cd-f932-440f-b41c-b5ccb0f9eb8e"
+    },
+    {
+      "parameters": {
+        "tableId": "artisans",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "nom",
+              "fieldValue": "={{ $json.body.nom }}"
+            },
+            {
+              "fieldId": "email",
+              "fieldValue": "={{ $json.body.email }}"
+            },
+            {
+              "fieldId": "telephone",
+              "fieldValue": "={{ $json.body.telephone }}"
+            },
+            {
+              "fieldId": "metier",
+              "fieldValue": "={{ $json.body.metier }}"
+            },
+            {
+              "fieldId": "ville",
+              "fieldValue": "={{ $json.body.ville }}"
+            },
+            {
+              "fieldId": "description",
+              "fieldValue": "={{ $json.body.description }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "cb3fffe1-c524-43f6-8bb6-7aca555ad240",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "L24GdCGoXm1NYUEw",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "djamila.dev.workspace@gmail.com",
+        "toEmail": "=djamila.dev.workspace@gmail.com",
+        "subject": "=🎉 Bienvenue sur FasoArtisans.bf, {{ $('Webhook').item.json.body.nom }} !",
+        "emailFormat": "=html",
+        "html": "=<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#f9f5ff;border-radius:12px;\">\n  <div style=\"background:linear-gradient(135deg,#8b5cf6,#ec4899);padding:30px;border-radius:10px;text-align:center;margin-bottom:20px;\">\n    <h1 style=\"color:white;margin:0;font-size:24px;\">🎨 FasoArtisans.bf</h1>\n    <p style=\"color:rgba(255,255,255,0.85);margin:8px 0 0;\">La vitrine des artisans du Burkina Faso</p>\n  </div>\n  <div style=\"background:white;padding:25px;border-radius:10px;margin-bottom:16px;\">\n    <h2 style=\"color:#1e1b4b;margin:0 0 12px;\">Bienvenue, {{ $('Webhook').item.json.body.nom }} ! 👋</h2>\n    <p style=\"color:#6b7280;line-height:1.6;\">Merci de rejoindre FasoArtisans.bf. Votre pré-inscription a bien été enregistrée.</p>\n    <div style=\"background:#f5f3ff;border-left:4px solid #8b5cf6;padding:15px;border-radius:0 8px 8px 0;margin:16px 0;\">\n      <p style=\"margin:0;color:#5b21b6;font-weight:600;\">Vos informations :</p>\n      <p style=\"margin:6px 0 0;color:#6b7280;\">📛 Nom : {{ $('Webhook').item.json.body.nom }}</p>\n      <p style=\"margin:4px 0 0;color:#6b7280;\">🔨 Métier : {{ $('Webhook').item.json.body.metier }}</p>\n      <p style=\"margin:4px 0 0;color:#6b7280;\">📍 Ville : {{ $('Webhook').item.json.body.ville }}</p>\n    </div>\n    <p style=\"color:#6b7280;line-height:1.6;\">Nous vous contacterons dès le lancement officiel de la plateforme.</p>\n  </div>\n  <div style=\"text-align:center;padding:15px;\">\n    <p style=\"color:#9ca3af;font-size:12px;margin:0;\">© 2026 FasoArtisans.bf · Burkina Faso 🇧🇫</p>\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "d2862146-8b3b-462a-9ee7-20c84b933764",
+      "name": "Send an Email",
+      "webhookId": "7bcea9aa-b9d8-4bbb-aceb-cfac9cd5d695",
+      "credentials": {
+        "smtp": {
+          "id": "bh9cVug2dEn3FKVL",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "djamila.dev.workspace@gmail.com",
+        "toEmail": "djamilatoupriscasankara@gmail.com",
+        "subject": "=🔔 Nouvel artisan inscrit sur FasoArtisans — {{ $('Webhook').item.json.body.nom }}",
+        "html": "=<div style=\"font-family:Arial,sans-serif;max-width:500px;margin:0 auto;padding:20px;background:#f9f5ff;border-radius:12px;\">\n  <div style=\"background:linear-gradient(135deg,#1e1b4b,#4f46e5);padding:20px;border-radius:10px;text-align:center;margin-bottom:16px;\">\n    <h2 style=\"color:white;margin:0;\">🔔 Nouvel artisan inscrit !</h2>\n    <p style=\"color:rgba(255,255,255,0.7);margin:6px 0 0;font-size:13px;\">FasoArtisans.bf · Notification automatique</p>\n  </div>\n  <div style=\"background:white;padding:20px;border-radius:10px;\">\n    <table style=\"width:100%;border-collapse:collapse;\">\n      <tr><td style=\"padding:8px 0;color:#6b7280;font-size:13px;\">📛 Nom</td><td style=\"padding:8px 0;color:#1e1b4b;font-weight:600;\">{{ $('Webhook').item.json.body.nom }}</td></tr>\n      <tr><td style=\"padding:8px 0;color:#6b7280;font-size:13px;\">📧 Email</td><td style=\"padding:8px 0;color:#1e1b4b;font-weight:600;\">{{ $('Webhook').item.json.body.email }}</td></tr>\n      <tr><td style=\"padding:8px 0;color:#6b7280;font-size:13px;\">📞 Téléphone</td><td style=\"padding:8px 0;color:#1e1b4b;font-weight:600;\">{{ $('Webhook').item.json.body.telephone }}</td></tr>\n      <tr><td style=\"padding:8px 0;color:#6b7280;font-size:13px;\">🔨 Métier</td><td style=\"padding:8px 0;color:#1e1b4b;font-weight:600;\">{{ $('Webhook').item.json.body.metier }}</td></tr>\n      <tr><td style=\"padding:8px 0;color:#6b7280;font-size:13px;\">📍 Ville</td><td style=\"padding:8px 0;color:#1e1b4b;font-weight:600;\">{{ $('Webhook').item.json.body.ville }}</td></tr>\n    </table>\n    <div style=\"margin-top:16px;padding:12px;background:#f5f3ff;border-radius:8px;text-align:center;\">\n      <p style=\"margin:0;color:#5b21b6;font-size:13px;font-weight:600;\">Total inscrits : vérifier Supabase →</p>\n    </div>\n  </div>\n  <p style=\"text-align:center;color:#9ca3af;font-size:11px;margin-top:12px;\">Envoyé automatiquement par n8n · FasoArtisans.bf</p>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "3ded6ab1-5b3f-4999-856d-5a48f44354c0",
+      "name": "Send an Email1",
+      "webhookId": "73030ede-d411-4e71-8c76-f7d47a738d26",
+      "credentials": {
+        "smtp": {
+          "id": "bh9cVug2dEn3FKVL",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Send an Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a7d3190b-fb2b-4f76-892c-7fcc2b19abd4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "00ba971d74d0b67213bfb1219374c0beb5b1a453a8ae000101721d4d09c5da73"
+  },
+  "id": "sXLfl3NhVluDNx2e",
+  "tags": []
+}
